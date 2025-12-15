@@ -6,11 +6,11 @@ on:
       - main
 
 jobs:
-  build-test-push-deploy:
+  build-test-push:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Clonar repositorio
+      - name: Checkout del código
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
@@ -35,4 +35,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USER }}/hola-mundo-devops:latest
+          tags: su007is038/hola-mundo-devops:latest
