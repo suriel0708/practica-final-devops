@@ -7,8 +7,11 @@ app.get('/', (req, res) => {
   res.send('Hola Mundo DevOps CI/CD 🚀');
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en puerto ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Servidor corriendo en puerto ${PORT}`);
+  });
+}
 
 module.exports = app;
+
